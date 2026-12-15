@@ -1,0 +1,13 @@
+# Demo proof points (tick live in the session)
+- [ ] Direct push to main rejected by branch protection
+- [ ] PR with failing test blocked; fixed PR merged
+- [ ] Trivy/secret-scan gate visible in Actions history
+- [ ] Image in GHCR with sha-* tag matching latest merge
+- [ ] make cluster then make deploy from scratch, app at localhost:8080
+- [ ] Pod deleted and self-healed
+- [ ] terraform apply shows minimal diff (idempotent)
+- [ ] Merge on main triggers Argo CD auto-sync (no manual kubectl)
+- [ ] Grafana dashboard moves under load
+- [ ] TaskApiPodsDown alert fires and resolves
+- [ ] Ansible second run reports 0 changed
+- [ ] Each member demoed their pillar in 2 minutes
