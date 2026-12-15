@@ -1,0 +1,21 @@
+# CODEOWNERS
+# Fallback: everyone reviews everything
+* @member1 @member2 @member3 @member4 @member5
+
+/src/                   @member1
+/tests/                 @member1
+/.github/               @member2
+/CONTRIBUTING.md        @member2
+/CODEOWNERS             @member2
+/README.md              @member5
+/Dockerfile             @member3
+/docker-compose.yml     @member3
+/deploy/k8s/            @member4
+/deploy/helm/           @member4
+/deploy/argocd/         @member4
+/infra/                 @member4
+/kind-config.yaml       @member4
+/Makefile               @member4
+/deploy/observability/  @member5
+/ansible/               @member5
+/docs/                  @member5

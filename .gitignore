@@ -1,0 +1,11 @@
+node_modules/
+coverage/
+dist/
+.env
+.terraform/
+*.tfstate
+*.tfstate.backup
+.ansible/
+*.retry
+.DS_Store
+package-lock.json
