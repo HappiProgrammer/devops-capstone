@@ -1,3 +1,4 @@
+
 # ---- build stage ----
 FROM node:24-alpine AS build
 
@@ -15,6 +16,8 @@ COPY src ./src
 # ---- runtime stage ----
 FROM node:24-alpine
 
+LABEL org.opencontainers.image.source="https://github.com/HappiProgrammer/devops-capstone"
+
 RUN apk upgrade --no-cache \
     && addgroup -S app \
     && adduser -S app -G app
@@ -23,12 +26,12 @@ WORKDIR /app
 
 COPY --from=build /app /app
 
-# npm is not required to run the application.
-# Remove the bundled npm installation and its vulnerable dependencies.
+# Remove npm and npx from the runtime image.
 RUN rm -rf /usr/local/lib/node_modules/npm \
     /usr/local/bin/npm \
     /usr/local/bin/npx
 
+# Run as a non-root user.
 USER app
 
 EXPOSE 3000
