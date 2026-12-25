@@ -1,6 +1,6 @@
 
 # ---- build stage ----
-FROM node:24-alpine AS build
+FROM node:26-alpine AS build
 
 RUN apk upgrade --no-cache
 
@@ -14,7 +14,7 @@ COPY src ./src
 
 
 # ---- runtime stage ----
-FROM node:24-alpine
+FROM node:26-alpine
 
 LABEL org.opencontainers.image.source="https://github.com/HappiProgrammer/devops-capstone"
 
