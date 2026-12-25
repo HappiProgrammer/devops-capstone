@@ -21,6 +21,27 @@ router.post("/tasks", (req, res) => {
   res.status(201).json(task);
 });
 
+
+router.put("/tasks/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const task = tasks.get(id);
+
+  if (!task) {
+    return res.status(404).json({ error: "task not found" });
+  }
+
+  const { title } = req.body ?? {};
+
+  if (!title || typeof title !== "string") {
+    return res.status(400).json({ error: "title (string) is required" });
+  }
+
+  task.title = title;
+
+  res.status(200).json(task);
+});
+
+
 router.post("/tasks/:id/complete", (req, res) => {
   const task = tasks.get(Number(req.params.id));
   if (!task) return res.status(404).json({ error: "task not found" });
