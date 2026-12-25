@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/HappiProgrammer/devops-capstone
-  tag: sha-88b4684
+  tag: sha-1e6fdcd
 replicas: 2
 namespace: tasks
 ingress:
