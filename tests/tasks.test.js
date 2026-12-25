@@ -43,6 +43,50 @@ describe("tasks CRUD", () => {
     expect(list.body.find((t) => t.id === created.body.id)).toBeUndefined();
   });
 
+it("404s when deleting an unknown task", async () => {
+  const res = await request(app).delete("/tasks/9999");
+
+  expect(res.status).toBe(404);
+  expect(res.body.error).toBe("task not found");
+});
+  it("updates an existing task title", async () => {
+    const created = await request(app)
+      .post("/tasks")
+      .send({ title: "Learn Docker" });
+    const res = await request(app)
+      .put(`/tasks/${created.body.id}`)
+      .send({ title: "Learn Kubernetes" });
+    expect(res.status).toBe(200);
+    expect(res.body).toMatchObject({
+      id: created.body.id,
+      title: "Learn Kubernetes",
+      done: false
+    });
+  });
+
+  it("404s when updating an unknown task", async () => {
+    const res = await request(app)
+      .put("/tasks/9999")
+      .send({ title: "Updated title" });
+
+    expect(res.status).toBe(404);
+    expect(res.body.error).toBe("task not found");
+  });
+
+  it("rejects an update without a valid title", async () => {
+    const created = await request(app)
+      .post("/tasks")
+      .send({ title: "Original title" });
+
+    const res = await request(app)
+      .put(`/tasks/${created.body.id}`)
+      .send({ title: "" });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toMatch(/title/);
+  });
+
+
   it("exposes prometheus metrics", async () => {
     const res = await request(app).get("/metrics");
     expect(res.status).toBe(200);
